@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 
+from collections.abc import Generator
+
 import httpx
 import pytest
+import respx
 from respx import MockRouter
 
 from homeassistant.core import HomeAssistant
@@ -17,6 +20,13 @@ from custom_components.typesafe.client import (
     TypeSafeError,
     TypeSafeRateLimitError,
 )
+
+
+@pytest.fixture(name="respx_mock")
+def respx_mock_fixture() -> Generator[MockRouter, None, None]:
+    """Provide a respx MockRouter after Home Assistant aliases httpx."""
+    with respx.mock as mock_router:
+        yield mock_router
 
 
 @pytest.fixture(name="client")
