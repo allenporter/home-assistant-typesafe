@@ -79,7 +79,7 @@ class TypeSafeConfigFlow(ConfigFlow, domain=DOMAIN):
         )
         return self.async_show_form(
             step_id="user",
-            data_schema=schema,
+            data_schema=schema,  # ty: ignore[invalid-argument-type]
             errors=errors,
         )
 
@@ -164,4 +164,7 @@ class TypeSafeOptionsFlowHandler(OptionsFlow):
                 ): selector.ConversationAgentSelector(),
             }
         )
-        return self.async_show_form(step_id="init", data_schema=schema)
+        return self.async_show_form(
+            step_id="init",
+            data_schema=schema,  # ty: ignore[invalid-argument-type]
+        )

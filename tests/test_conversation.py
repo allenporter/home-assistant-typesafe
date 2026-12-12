@@ -18,7 +18,7 @@ from homeassistant.const import MATCH_ALL
 from homeassistant.core import Context, HomeAssistant
 from homeassistant.helpers import area_registry as ar, intent
 
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.typesafe.const import (
     CONF_API_KEY,
@@ -27,6 +27,7 @@ from custom_components.typesafe.const import (
     DEFAULT_NAME,
     DOMAIN,
 )
+from custom_components.typesafe.conversation import TypeSafeConversationEntity
 from tests.conftest import (
     MockBaseIntentHandler,
     MockFallbackAgent,
@@ -1945,7 +1946,7 @@ async def test_conversation_agent_properties(
     """Test conversation agent entity properties."""
     manager = conversation.get_agent_manager(hass)
     agent = manager.async_get_agent(config_entry.entry_id)
-    assert agent is not None
+    assert isinstance(agent, TypeSafeConversationEntity)
     assert agent.supported_languages == MATCH_ALL
     assert agent.unique_id == config_entry.entry_id
     assert agent.name == config_entry.title
