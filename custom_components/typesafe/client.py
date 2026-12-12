@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Mapping
-from typing import Any, cast
+from typing import Any
 
 import httpx
 from homeassistant.exceptions import HomeAssistantError
@@ -41,7 +41,7 @@ class TypeSafeClient:
     def __init__(
         self,
         api_key: str,
-        http_client: httpx.AsyncClient,
+        http_client: Any,
         model: str = DEFAULT_MODEL,
         timeout: float = DEFAULT_TIMEOUT,
         base_url: str = API_BASE_URL,
@@ -53,7 +53,7 @@ class TypeSafeClient:
             api_key=api_key,
             model=model,
             timeout=self._timeout,
-            http_client=cast(Any, http_client),
+            http_client=http_client,
             base_url=base_url.rstrip("/"),
         )
 

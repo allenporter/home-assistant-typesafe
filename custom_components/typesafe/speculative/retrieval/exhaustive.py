@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from homeassistant.helpers import intent
+from homeassistant.helpers import device_registry as dr, intent
 
 from ..context import DecisionContext
 from ..request.models import ParsedRequest
@@ -90,12 +90,23 @@ class ExhaustiveCandidateRetriever(CandidateRetriever):
                 context.entity_registry, "async_get"
             ):
                 entry = context.entity_registry.async_get(entity_id)
-                if entry and entry.area_id:
+                if entry:
                     area_id = entry.area_id
-                    if context.area_registry and hasattr(
-                        context.area_registry, "async_get_area"
+                    if (
+                        not area_id
+                        and entry.device_id
+                        and isinstance(getattr(context.hass, "data", None), dict)
+                        and dr.DATA_REGISTRY in context.hass.data
                     ):
-                        area_entry = context.area_registry.async_get_area(entry.area_id)
+                        device = dr.async_get(context.hass).async_get(entry.device_id)
+                        if device and device.area_id:
+                            area_id = device.area_id
+                    if (
+                        area_id
+                        and context.area_registry
+                        and hasattr(context.area_registry, "async_get_area")
+                    ):
+                        area_entry = context.area_registry.async_get_area(area_id)
                         if area_entry:
                             area_name = area_entry.name
 

@@ -1,6 +1,6 @@
 {
   "template": "https://github.com/allenporter/cookiecutter-home-assistant-custom-component",
-  "commit": "85ef1d3757bcf1d41d74b07d4f3cafe4e0d40e26",
+  "commit": "468b84226cfdd3c91468eadd9b5a11e652e2398d",
   "checkout": null,
   "context": {
     "cookiecutter": {

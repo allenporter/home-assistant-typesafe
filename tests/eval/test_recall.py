@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 import pytest
 from homeassistant.core import HomeAssistant
 
@@ -66,12 +68,12 @@ def test_farmhouse_labeled_cases_loading() -> None:
 )
 async def test_farmhouse_batch_candidate_recall(
     farmhouse_context: DecisionContext,
-    domain_filter_mode: str,
+    domain_filter_mode: Literal["none", "strict", "boost"],
 ) -> None:
     """Test candidate intent and entity retrieval recall across all labeled utterances for each filter mode."""
     processor = TokenizingRequestProcessor()
 
-    retriever = LexicalCandidateRetriever(domain_filter_mode=domain_filter_mode)  # type: ignore[arg-type]
+    retriever = LexicalCandidateRetriever(domain_filter_mode=domain_filter_mode)
     cases = load_device_action_cases()
 
     intent_hits = 0

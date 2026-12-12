@@ -92,7 +92,7 @@ def test_intent_handler_slot_info_and_can_fulfill() -> None:
 
 def test_get_allowed_domains_for_intents() -> None:
     """Test deriving allowed domains from candidate intents and handlers."""
-    handlers = {
+    handlers: dict[str, intent.IntentHandler] = {
         "HassMediaPause": DummyPlatformHandler(),
         "HassLightSet": DummyLightHandler(),
     }
@@ -130,7 +130,7 @@ def test_intent_domain_strategy_can_control_objects() -> None:
 def test_intent_domain_strategy_allowed_domains() -> None:
     """Test IntentDomainStrategy domain extraction."""
     strategy = IntentDomainStrategy()
-    handlers = {
+    handlers: dict[str, intent.IntentHandler] = {
         "HassMediaPause": DummyPlatformHandler(),
         "HassLightSet": DummyLightHandler(),
     }
