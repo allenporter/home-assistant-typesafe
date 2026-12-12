@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from typing import Literal
 
-from homeassistant.helpers import device_registry as dr, intent
+from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import intent
 
 from ..context import DecisionContext
 from ..request.models import ParsedRequest
@@ -241,18 +242,21 @@ class LexicalCandidateRetriever(CandidateRetriever):
             if domain in query_tokens:
                 score += 0.5
 
-            if area_name and lexical_score(query_tokens, area_name, full_query) > 0:
-                score += 1.0
-            elif (
-                active_areas
-                and (
-                    (area_id and area_id in active_areas)
-                    or (area_name and area_name in active_areas)
+            if (
+                area_name
+                and lexical_score(query_tokens, area_name, full_query) > 0
+                or (
+                    active_areas
+                    and (
+                        (area_id and area_id in active_areas)
+                        or (area_name and area_name in active_areas)
+                    )
                 )
-            ) or (
-                request.originating_area_id
-                and area_id
-                and area_id == request.originating_area_id
+                or (
+                    request.originating_area_id
+                    and area_id
+                    and area_id == request.originating_area_id
+                )
             ):
                 score += 1.0
 

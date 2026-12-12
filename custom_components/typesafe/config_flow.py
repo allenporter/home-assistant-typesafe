@@ -6,7 +6,6 @@ import logging
 from typing import Any
 
 import voluptuous as vol
-
 from homeassistant.config_entries import (
     ConfigEntry,
     ConfigFlow,
@@ -59,7 +58,7 @@ class TypeSafeConfigFlow(ConfigFlow, domain=DOMAIN):
                 await client.async_validate_key()
             except TypeSafeAuthError:
                 errors["base"] = "invalid_auth"
-            except (TypeSafeError, Exception):
+            except TypeSafeError:
                 errors["base"] = "cannot_connect"
             else:
                 return self.async_create_entry(

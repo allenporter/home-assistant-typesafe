@@ -6,7 +6,6 @@ from typing import cast
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
-
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.typesafe import create_flow_from_options

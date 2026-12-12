@@ -22,7 +22,7 @@ class DummyValidHandler(intent.IntentHandler):
     """Intent handler with supported slots."""
 
     intent_type = "HassTurnOn"
-    slot_schema = {
+    slot_schema = {  # noqa: RUF012
         vol.Required("name"): str,
         vol.Optional("area"): str,
     }
@@ -32,7 +32,7 @@ class DummyUnsupportedHandler(intent.IntentHandler):
     """Intent handler with unsupported required slots."""
 
     intent_type = "CustomUnsupportedIntent"
-    slot_schema = {
+    slot_schema = {  # noqa: RUF012
         vol.Required("unsupported_custom_slot"): str,
     }
 
@@ -41,14 +41,14 @@ class DummyPlatformHandler(intent.IntentHandler):
     """Intent handler specifying target platforms."""
 
     intent_type = "HassMediaPause"
-    platforms = {"media_player"}
+    platforms = {"media_player"}  # noqa: RUF012
 
 
 class DummyLightHandler(intent.IntentHandler):
     """Intent handler specifying light platform."""
 
     intent_type = "HassLightSet"
-    platforms = {"light"}
+    platforms = {"light"}  # noqa: RUF012
 
 
 def test_tokenize_and_lexical_score() -> None:

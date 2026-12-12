@@ -32,9 +32,9 @@ async def test_live_farmhouse_turn_on_kitchen_light(
         decision.slots.get("area") or ""
     ).lower() == "kitchen" and decision.slots.get("domain") == "light"
     is_kitchen_entity = decision.slots.get("entity_id") == "light.kitchen_light"
-    assert (
-        is_kitchen_area_light or is_kitchen_entity
-    ), f"Unexpected slots: {decision.slots}"
+    assert is_kitchen_area_light or is_kitchen_entity, (
+        f"Unexpected slots: {decision.slots}"
+    )
 
 
 async def test_live_farmhouse_turn_off_porch_light(
@@ -136,9 +136,9 @@ async def test_live_farmhouse_valve_turn_on(
         decision.slots.get("entity_id") == "valve.smart_sprinkler_system"
     )
     is_backyard_area = (decision.slots.get("area") or "").lower() == "backyard"
-    assert (
-        is_sprinkler_entity or is_backyard_area
-    ), f"Unexpected slots: {decision.slots}"
+    assert is_sprinkler_entity or is_backyard_area, (
+        f"Unexpected slots: {decision.slots}"
+    )
 
 
 async def test_live_farmhouse_media_player_pause(
