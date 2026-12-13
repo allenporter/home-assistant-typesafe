@@ -6,10 +6,8 @@ from typing import cast
 
 import pytest
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import (
-    area_registry as ar,
-    entity_registry as er,
-)
+from homeassistant.helpers import area_registry as ar
+from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.typesafe.speculative.context import DecisionContext
@@ -18,11 +16,11 @@ from custom_components.typesafe.speculative.flow import (
     FlowConfig,
     create_decision_flow,
 )
-from custom_components.typesafe.speculative.hydration.simple import (
-    SimpleCandidateHydrator,
-)
 from custom_components.typesafe.speculative.hydration.hierarchical import (
     HierarchicalCandidateHydrator,
+)
+from custom_components.typesafe.speculative.hydration.simple import (
+    SimpleCandidateHydrator,
 )
 from custom_components.typesafe.speculative.models import (
     ChoiceAnswer,
@@ -35,11 +33,9 @@ from custom_components.typesafe.speculative.request.tokenizing import (
 from custom_components.typesafe.speculative.resolution.simple import (
     SimpleDecisionResolver,
 )
-
 from custom_components.typesafe.speculative.resolution.target_binding import (
     TargetBindingDecisionResolver,
 )
-
 from custom_components.typesafe.speculative.retrieval.exhaustive import (
     ExhaustiveCandidateRetriever,
 )

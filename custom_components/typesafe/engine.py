@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
 import logging
+from collections.abc import Mapping
 from typing import Any
 
 from typesafe_sdk import (
@@ -13,7 +13,6 @@ from typesafe_sdk import (
 )
 
 from .client import TypeSafeClient
-from .speculative.scoring.engine import DecisionEngine, PredictionResult
 from .speculative.models import (
     Answer,
     ChoiceAnswer,
@@ -24,6 +23,7 @@ from .speculative.models import (
     ScoreAnswer,
     ScoreQuestion,
 )
+from .speculative.scoring.engine import DecisionEngine, PredictionResult
 
 _LOGGER = logging.getLogger(__name__)
 

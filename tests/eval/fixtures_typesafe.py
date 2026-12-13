@@ -6,8 +6,8 @@ the TypeSafe System One API and the Jev model family.
 
 from __future__ import annotations
 
-from collections.abc import AsyncGenerator
 import os
+from collections.abc import AsyncGenerator
 from typing import cast
 
 import httpx
@@ -84,7 +84,7 @@ def mock_typesafe_engine_fixture(
 
 
 @pytest.fixture(name="live_typesafe_client")
-async def live_typesafe_client_fixture() -> AsyncGenerator[TypeSafeClient, None]:
+async def live_typesafe_client_fixture() -> AsyncGenerator[TypeSafeClient]:
     """Provide a live TypeSafeClient configured with TYPESAFE_API_KEY.
 
     Fails the test loudly if TYPESAFE_API_KEY is not set in the environment.

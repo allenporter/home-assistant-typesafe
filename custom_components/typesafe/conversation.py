@@ -11,12 +11,10 @@ from homeassistant.components.homeassistant.exposed_entities import (
 )
 from homeassistant.const import MATCH_ALL
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import (
-    area_registry as ar,
-    device_registry as dr,
-    entity_registry as er,
-    intent,
-)
+from homeassistant.helpers import area_registry as ar
+from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import intent
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .const import CONF_FALLBACK_AGENT, DOMAIN
@@ -136,7 +134,7 @@ class TypeSafeConversationEntity(
                         agent_id=fallback_agent,
                         device_id=user_input.device_id,
                     )
-                except (ValueError, Exception) as err:
+                except Exception as err:  # noqa: BLE001
                     _LOGGER.warning(
                         "Fallback conversation agent %s failed: %s",
                         fallback_agent,

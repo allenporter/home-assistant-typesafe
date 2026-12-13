@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import logging
+from dataclasses import dataclass
 from typing import Literal
 
 from .context import DecisionContext
@@ -15,7 +15,6 @@ from .request.tokenizing import TokenizingRequestProcessor
 from .resolution.base import DecisionResolver
 from .resolution.models import Decision
 from .resolution.target_binding import TargetBindingDecisionResolver
-
 from .retrieval.base import CandidateRetriever
 from .retrieval.exhaustive import ExhaustiveCandidateRetriever
 from .retrieval.lexical import LexicalCandidateRetriever
@@ -62,7 +61,7 @@ class DecisionFlow:
 
         try:
             prediction = await self.scorer.score(payload, engine)
-        except Exception as err:
+        except Exception as err:  # noqa: BLE001
             _LOGGER.warning("Decision engine inference failed: %s", err)
             return Decision(
                 intent_name=None,

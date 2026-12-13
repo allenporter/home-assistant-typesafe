@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from homeassistant.helpers import device_registry as dr, intent
+from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import intent
 
 from ..context import DecisionContext
 from ..request.models import ParsedRequest

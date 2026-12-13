@@ -3,23 +3,23 @@
 from __future__ import annotations
 
 from typing import cast
-import pytest
-from custom_components.typesafe.client import (
-    TypeSafeAuthError,
-    TypeSafeError,
-    TypeSafeRateLimitError,
-)
 
+import pytest
 from homeassistant.components import conversation
 from homeassistant.components.homeassistant.exposed_entities import (
     async_expose_entity,
 )
 from homeassistant.const import MATCH_ALL
 from homeassistant.core import Context, HomeAssistant
-from homeassistant.helpers import area_registry as ar, intent
-
+from homeassistant.helpers import area_registry as ar
+from homeassistant.helpers import intent
 from pytest_homeassistant.common import MockConfigEntry
 
+from custom_components.typesafe.client import (
+    TypeSafeAuthError,
+    TypeSafeError,
+    TypeSafeRateLimitError,
+)
 from custom_components.typesafe.const import (
     CONF_API_KEY,
     CONF_CONFIDENCE_THRESHOLD,
@@ -28,6 +28,9 @@ from custom_components.typesafe.const import (
     DOMAIN,
 )
 from custom_components.typesafe.conversation import TypeSafeConversationEntity
+from custom_components.typesafe.speculative.retrieval.heuristics import (
+    CONTROLLABLE_DOMAINS,
+)
 from tests.conftest import (
     MockBaseIntentHandler,
     MockFallbackAgent,
@@ -1679,10 +1682,6 @@ async def test_zero_exposed_entities_and_zero_areas_question_schema(
     assert len(area_reg.areas) == 0
 
     # Ensure no controllable entities exist in HA states
-    from custom_components.typesafe.speculative.retrieval.heuristics import (
-        CONTROLLABLE_DOMAINS,
-    )
-
     controllable_count = sum(
         1 for s in hass.states.async_all() if s.domain in CONTROLLABLE_DOMAINS
     )

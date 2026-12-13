@@ -7,23 +7,21 @@ from typing import Any
 from unittest.mock import patch
 
 import pytest
-
 from homeassistant.components import conversation
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import intent
 from homeassistant.setup import async_setup_component
-
 from pytest_homeassistant.common import MockConfigEntry
 from typesafe_sdk import (
     Choice,
-    ChoiceAnswer as SDKChoiceAnswer,
     Noul,
-    NoulAnswer as SDKNoulAnswer,
     Score,
-    ScoreAnswer as SDKScoreAnswer,
     SystemOneResponse,
     Usage,
 )
+from typesafe_sdk import ChoiceAnswer as SDKChoiceAnswer
+from typesafe_sdk import NoulAnswer as SDKNoulAnswer
+from typesafe_sdk import ScoreAnswer as SDKScoreAnswer
 
 from custom_components.typesafe.const import (
     CONF_API_KEY,
@@ -42,7 +40,7 @@ pytest_plugins = [
 @pytest.fixture(autouse=True)
 def auto_enable_custom_integrations(
     enable_custom_integrations: None,
-) -> Generator[None, None, None]:
+) -> Generator[None]:
     """Enable custom integrations."""
     _ = enable_custom_integrations
     yield
@@ -169,7 +167,7 @@ def mock_client_fixture() -> MockTypeSafeClient:
 @pytest.fixture(name="mock_typesafe_client", autouse=True)
 def mock_typesafe_client_fixture(
     mock_client: MockTypeSafeClient,
-) -> Generator[MockTypeSafeClient, None, None]:
+) -> Generator[MockTypeSafeClient]:
     """Patch TypeSafeClient with mock_client in custom component modules."""
     with (
         patch(

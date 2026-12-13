@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
 from collections.abc import Mapping
 from typing import Any
 
@@ -16,9 +15,9 @@ from typesafe_sdk import (
     SystemOneResponse,
     TypeSafeAPIError,
     TypeSafeAuthenticationError,
-    TypeSafeError as SDKTypeSafeError,
-    TypeSafeRateLimitError as SDKTypeSafeRateLimitError,
 )
+from typesafe_sdk import TypeSafeError as SDKTypeSafeError
+from typesafe_sdk import TypeSafeRateLimitError as SDKTypeSafeRateLimitError
 
 from .const import API_BASE_URL, DEFAULT_MODEL, DEFAULT_TIMEOUT
 
@@ -73,7 +72,7 @@ class TypeSafeClient:
             raise TypeSafeError(
                 f"Validation failed with status {err.status}: {err}"
             ) from err
-        except (SDKTypeSafeError, httpx.HTTPError, asyncio.TimeoutError) as err:
+        except (TimeoutError, SDKTypeSafeError, httpx.HTTPError) as err:
             raise TypeSafeError(f"Validation failed: {err}") from err
 
     async def async_system_one(
@@ -100,10 +99,5 @@ class TypeSafeClient:
             raise TypeSafeError(
                 f"System One evaluation failed ({err.status}): {err}"
             ) from err
-        except (
-            SDKTypeSafeError,
-            httpx.HTTPError,
-            asyncio.TimeoutError,
-            ValueError,
-        ) as err:
+        except (TimeoutError, SDKTypeSafeError, httpx.HTTPError, ValueError) as err:
             raise TypeSafeError(f"Request failed: {err}") from err

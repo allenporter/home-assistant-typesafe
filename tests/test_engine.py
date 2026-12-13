@@ -5,6 +5,7 @@ from __future__ import annotations
 from unittest.mock import AsyncMock
 
 import pytest
+import typesafe_sdk
 
 from custom_components.typesafe.client import TypeSafeClient, TypeSafeError
 from custom_components.typesafe.engine import TypeSafeDecisionEngine
@@ -34,8 +35,6 @@ async def test_engine_async_predict_question_serialization(
     engine: TypeSafeDecisionEngine, mock_client: AsyncMock
 ) -> None:
     """Test that canonical Question primitives are correctly converted to SDK models."""
-    import typesafe_sdk
-
     mock_client.async_system_one.return_value = typesafe_sdk.SystemOneResponse(
         model="jev-latest",
         usage=typesafe_sdk.Usage(input_tokens=100, output_tokens=20),
@@ -102,8 +101,6 @@ async def test_engine_async_predict_empty_choice_handled(
     engine: TypeSafeDecisionEngine, mock_client: AsyncMock
 ) -> None:
     """Test that empty string choice in SDK ChoiceAnswer is preserved."""
-    import typesafe_sdk
-
     mock_client.async_system_one.return_value = typesafe_sdk.SystemOneResponse(
         model="jev-latest",
         usage=typesafe_sdk.Usage(input_tokens=50, output_tokens=10),
@@ -135,8 +132,6 @@ async def test_engine_async_predict_with_sdk_primitives_directly(
     engine: TypeSafeDecisionEngine, mock_client: AsyncMock
 ) -> None:
     """Test passing typesafe_sdk primitives directly without canonical wrappers."""
-    import typesafe_sdk
-
     mock_client.async_system_one.return_value = typesafe_sdk.SystemOneResponse(
         model="jev-latest",
         usage=typesafe_sdk.Usage(input_tokens=20, output_tokens=5),
@@ -183,8 +178,6 @@ async def test_engine_async_predict_empty_questions(
     engine: TypeSafeDecisionEngine, mock_client: AsyncMock
 ) -> None:
     """Test that predicting with empty questions returns empty answers."""
-    import typesafe_sdk
-
     mock_client.async_system_one.return_value = typesafe_sdk.SystemOneResponse(
         model="jev-latest",
         usage=typesafe_sdk.Usage(input_tokens=0, output_tokens=0),

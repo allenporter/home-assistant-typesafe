@@ -11,8 +11,6 @@ from custom_components.typesafe.speculative.context import DecisionContext
 from custom_components.typesafe.speculative.request.tokenizing import (
     TokenizingRequestProcessor,
 )
-
-
 from custom_components.typesafe.speculative.retrieval.lexical import (
     LexicalCandidateRetriever,
 )

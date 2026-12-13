@@ -8,12 +8,10 @@ from typing import Any
 
 import yaml
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import (
-    area_registry as ar,
-    device_registry as dr,
-    entity_registry as er,
-    intent,
-)
+from homeassistant.helpers import area_registry as ar
+from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import intent
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.typesafe.speculative.context import DecisionContext

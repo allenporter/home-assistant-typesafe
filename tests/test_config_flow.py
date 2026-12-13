@@ -7,7 +7,6 @@ from unittest.mock import patch
 from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
-
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.typesafe.client import TypeSafeAuthError, TypeSafeError

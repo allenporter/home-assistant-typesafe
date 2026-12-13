@@ -2,17 +2,17 @@
 
 from __future__ import annotations
 
-from collections.abc import Collection
 import logging
+from collections.abc import Collection
 from typing import TYPE_CHECKING
-from homeassistant.helpers import intent
+
 import voluptuous as vol
+from homeassistant.helpers import intent
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
 
 from ..request.tokenizing import tokenize
-
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -95,10 +95,11 @@ def token_match(q_token: str, cand_token: str) -> bool:
     """Check if query token matches candidate token via equality or prefix matching."""
     if q_token == cand_token:
         return True
-    if len(q_token) >= 3 and len(cand_token) >= 3:
-        if q_token.startswith(cand_token) or cand_token.startswith(q_token):
-            return True
-    return False
+    return (
+        len(q_token) >= 3
+        and len(cand_token) >= 3
+        and (q_token.startswith(cand_token) or cand_token.startswith(q_token))
+    )
 
 
 def lexical_score(query_tokens: set[str], candidate: str, full_query: str) -> float:

@@ -92,7 +92,7 @@ def test_resolve_compound_escalation(
     request = ParsedRequest(
         raw_text="Turn off fan and turn on light",
         normalized_text="turn off fan and turn on light",
-        tokens={"turn", "off", "fan", "and", "turn", "on", "light"},
+        tokens={"turn", "off", "fan", "and", "on", "light"},
     )
     prediction = PredictionResult(
         answers={
