@@ -49,6 +49,6 @@ repos:
     hooks:
       - id: prettier
   - repo: https://github.com/asottile/setup-cfg-fmt
-    rev: v1.20.2
+    rev: v3.3.0
     hooks:
       - id: setup-cfg-fmt
